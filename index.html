@@ -77,7 +77,7 @@ body.exp .rv,body.exp h1 .w i{transition:none!important}
   <canvas id="cv" width="1920" height="1080"></canvas>
   <div id="slides"></div>
   <div id="hint">→ next · ← back · F fullscreen</div>
-  <div id="hud"><span>Subatomic particles · AS Physics 9702</span><span id="num"></span></div>
+  <div id="hud"><span>Subatomic particles · AS Physics</span><span id="num"></span></div>
   <div id="bar"></div>
 </div>
 <script>// Shared deck content and geometry (1920 x 1080 stage): used by the HTML deck and by the Slides builder.
@@ -104,9 +104,10 @@ body.exp .rv,body.exp h1 .w i{transition:none!important}
   const MINT = '#7DFFB2';
   const DECK = [
     { id: 'title', layout: 'title', scene: 'hero', acc: HOT,
-      kicker: 'AS Level Physics · 9702 · Particle physics',
+      kicker: 'AS Level Physics · Particle physics',
       title: 'Subatomic', title2: 'particles', size2: 230,
-      sub: 'Quarks, hadrons and leptons: what protons, neutrons and electrons are made of' },
+      sub: 'Quarks, hadrons and leptons: what protons, neutrons and electrons are made of',
+      byline: 'Nazar · Nikolaj · Pavle · Aleksej', date: '7 December 2026' },
 
     { id: 'scale', scene: 'scale', acc: HOT,
       kicker: '01 · The big picture', title: 'How far down does matter go?', t: { x: L, y: 150, w: 1500 },
@@ -208,7 +209,7 @@ body.exp .rv,body.exp h1 .w i{transition:none!important}
       ].map((p, i) => ({ type: 'card', x: C3[i % 3], y: i < 3 ? 290 : 630, w: CW, h: 300, k: '0' + (i + 1), kc: HOT, tile: true, p })) },
 
     { id: 'end', layout: 'title', scene: 'hero', acc: HOT,
-      kicker: 'AS Level Physics · 9702 · Particle physics',
+      kicker: 'AS Level Physics · Particle physics',
       title: 'Thank you', title2: 'for your attention', size2: 124 },
   ];
 
@@ -258,6 +259,7 @@ DECK.forEach((s,n)=>{
     h+='<div class="abs kicker rv" style="left:120px;top:104px">'+esc(s.kicker)+'</div>';
     h+='<h1 style="left:108px;top:150px;font-size:230px">'+words(s.title)+'</h1><h1 style="right:112px;bottom:'+(s.sub?150:170)+'px;font-size:'+s.size2+'px">'+words(s.title2,2)+'</h1>';
     if(s.sub)h+='<p class="sub rv" style="--i:5">'+html(s.sub)+'</p>';
+    if(s.byline)h+='<div class="abs kicker rv" style="--i:6;right:120px;top:104px;text-align:right;color:var(--ink);line-height:1.6">'+esc(s.byline)+'<br><span style="color:var(--mute)">'+esc(s.date)+'</span></div>';
   }else{
     const t=s.t,al=t.align||'left';
     h+='<div class="abs kicker rv" style="left:'+t.x+'px;top:'+(t.y-46)+'px;width:'+t.w+'px;text-align:'+al+'">'+esc(s.kicker)+'</div>';

@@ -1,6 +1,6 @@
 # Subatomic particles
 
-AS Level Physics (Cambridge 9702) group presentation on quarks, hadrons and leptons.
+AS Level Physics group presentation on quarks, hadrons and leptons.
 
 Open the live presentation: https://nnnnshsjsjsj.github.io/subatomic-particles/
 
